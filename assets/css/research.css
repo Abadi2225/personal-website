@@ -1,0 +1,61 @@
+/*
+  Research (#research): the published paper.
+*/
+.paper { max-width: 780px; }
+.paper > p { font-size: 1.11rem; }
+
+/* Award badge + venue line */
+.venue {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  flex-wrap: wrap;
+}
+
+.award {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffd88e;
+}
+.award:hover { color: #eee0ff; }
+
+.paper h3 {
+  font-size: clamp(1.65rem, 2.55vw, 2.1rem);
+  letter-spacing: -.04em;
+  line-height: 1.25;
+  max-width: 720px;
+  margin: 22px 0 15px;
+  text-wrap: balance;
+}
+
+.paper .authors {
+  font-size: 1rem;
+  color: var(--quiet);
+  margin-bottom: 23px;
+}
+
+.paper-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 25px;
+}
+.paper-links a {
+  color: var(--purple);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #8060ad;
+  text-underline-offset: 5px;
+}
+.paper-links a:hover {
+  color: #eee0ff;
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 710px) {
+  .paper > p { font-size: 1rem; }
+  .venue { gap: 10px; }
+  .paper h3 { margin-top: 14px; text-wrap: pretty; }
+  .paper-links { gap: 21px; flex-wrap: wrap; }
+}
