@@ -27,6 +27,6 @@
 | Headings | ![#f5f3fa](https://placehold.co/15x15/f5f3fa/f5f3fa.png) `#f5f3fa` |
 | Accent purple | ![#bd9afc](https://placehold.co/15x15/bd9afc/bd9afc.png) `#bd9afc` |
 
-## 🔤 fonts
+## Fonts
 
 [Space Grotesk](https://github.com/floriankarsten/space-grotesk) for headings, [DM Sans](https://github.com/googlefonts/dm-fonts) for body text, and [DM Mono](https://github.com/googlefonts/dm-mono) for details. All three are under the [SIL Open Font License](assets/fonts/OFL.txt).
