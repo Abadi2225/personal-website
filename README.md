@@ -1,43 +1,32 @@
-# Abdullah Felemban - Personal Portfolio (v2)
+<h1 align="center">abdullahfelemban.com</h1>
 
-This is **Version 2** of my personal portfolio website. 
+<p align="center">
+  My personal portfolio, live at <a href="https://abdullahfelemban.com">abdullahfelemban.com</a>.
+  Written in HTML, CSS, and JavaScript: no frameworks, no build step.
+</p>
 
-Unlike Version 1 (which was a complex Next.js application), this version is re-engineered for simplicity, performance, and ease of maintenance. It is a lightweight, single-file React application that runs directly in the browser without a heavy build process.
+<p align="center">
+  <img src=".github/preview.png" alt="Screenshot of abdullahfelemban.com" width="100%">
+</p>
 
-## Key Differences (v2 vs v1)
+## Highlights
 
-| Feature | Version 1 (Old) | Version 2 (Current) |
-| :--- | :--- | :--- |
-| **Architecture** | Next.js / Node.js | React via CDN (Standalone) |
-| **Complexity** | High (Multiple dependencies) | Low (Zero build steps) |
-| **Data Source** | Scattered components | **Centralized embedded Data Object** |
-| **Performance** | Server-Side Rendering | Client-Side Instant Load |
+- **Reina, the ASCII cat.** A purple cat drawn entirely in text characters and rendered on a canvas. She glows under your cursor and talks back when you pet her. Reina is also the name of the personal AI assistant I'm building.
+- **A starfield** that twinkles behind her.
+- **Accessible by default.** Works with a keyboard, honours *reduce motion* settings, and still shows the cat as plain text when JavaScript is off.
+- **Lightweight.** Self-hosted fonts, a single SVG icon sprite, and no third-party scripts or trackers.
 
-## Tech Stack
+## 🎨 Color codes
 
-* **React 18** (via UMD)
-* **Tailwind CSS** (via CDN script)
-* **Framer Motion** (Animations)
-* **Lucide Icons**
+| Color | Hex |
+| --- | --- |
+| Background | ![#0a0a0f](https://placehold.co/15x15/0a0a0f/0a0a0f.png) `#0a0a0f` |
+| Divider | ![#27252f](https://placehold.co/15x15/27252f/27252f.png) `#27252f` |
+| Muted text | ![#a19eb1](https://placehold.co/15x15/a19eb1/a19eb1.png) `#a19eb1` |
+| Body text | ![#b9b7c6](https://placehold.co/15x15/b9b7c6/b9b7c6.png) `#b9b7c6` |
+| Headings | ![#f5f3fa](https://placehold.co/15x15/f5f3fa/f5f3fa.png) `#f5f3fa` |
+| Accent purple | ![#bd9afc](https://placehold.co/15x15/bd9afc/bd9afc.png) `#bd9afc` |
 
-## Structure
+## 🔤 fonts
 
-The entire website logic, styling, and content are contained within `personal_web.html`. 
-* **Data**: All portfolio information (Bio, Experience, Projects) is stored in a `const DATA` object within the script, making it incredibly easy to update.
-
-## ¸ How to Run
-
-No installation (`npm install`) is required.
-
-1.  Clone the repository:
-    ```bash
-    git clone [https://github.com/Abadi2225/personal-website.git](https://github.com/Abadi2225/personal-website.git)
-    ```
-2.  Navigate to the folder:
-    ```bash
-    cd personal-website
-    ```
-3.  **Simply open `personal_web.html` in any modern web browser.**
-
-## 🔗 Live Demo
-https://abdullahfelemban.com/
+[Space Grotesk](https://github.com/floriankarsten/space-grotesk) for headings, [DM Sans](https://github.com/googlefonts/dm-fonts) for body text, and [DM Mono](https://github.com/googlefonts/dm-mono) for details. All three are under the [SIL Open Font License](assets/fonts/OFL.txt).

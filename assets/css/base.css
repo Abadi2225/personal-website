@@ -1,0 +1,158 @@
+/*
+  Base: design tokens, resets, shared typography, utilities,
+  and the shell every content section uses (.block + h2).
+*/
+
+/* ---------- Design tokens ---------- */
+:root {
+  color-scheme: dark;
+  --ink: #f5f3fa;
+  --soft: #b9b7c6;
+  --quiet: #a19eb1;
+  --bg: #0a0a0f;
+  --purple: #bd9afc;
+  --rule: #27252f;
+  --mono: "DM Mono", monospace;
+  --title: "Space Grotesk", "DM Sans", system-ui, sans-serif;
+  --head: 90px;   /* header height */
+  --width: 1090px; /* max content width */
+}
+
+/* ---------- Reset & elements ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  scroll-padding-top: calc(var(--head) + 8px);
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.6 "DM Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  color: inherit;
+  font: inherit;
+  transition: color .18s, background-color .18s, box-shadow .18s, border-color .18s;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+a { text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+::selection { background: #54377e; color: #fff; }
+
+svg {
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+}
+
+h1, h2, h3, p, figure { margin: 0; }
+p { color: var(--soft); text-wrap: pretty; }
+strong { color: var(--ink); }
+
+h1, h2, h3, .org {
+  font-family: var(--title);
+  font-weight: 700;
+}
+
+h3 a:hover { color: var(--purple); }
+
+/* Small monospace "meta" text: dates, places, tech stacks, venues */
+.date, .where, .tech, .venue {
+  font: 400 .915rem/1.55 var(--mono);
+  color: var(--quiet);
+}
+
+/* ---------- Utilities ---------- */
+.wrap {
+  width: min(var(--width), 84%);
+  margin-inline: auto;
+}
+
+.skip {
+  position: fixed;
+  top: -6rem;
+  left: 1rem;
+  padding: 10px 18px;
+  background: var(--purple);
+  color: var(--bg);
+  z-index: 40;
+}
+.skip:focus { top: 14px; }
+
+/* ---------- Section shell ---------- */
+.block {
+  padding: 62px 0 79px;
+  border-top: 1px solid var(--rule);
+}
+
+h2 {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  letter-spacing: -.046em;
+  font-size: clamp(2rem, 3.15vw, 2.6rem);
+  line-height: 1.25;
+  margin-bottom: 38px;
+}
+
+h2 svg {
+  color: var(--purple);
+  width: .78em;
+  height: .78em;
+  shape-rendering: crispEdges;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1050px) {
+  :root { --head: 80px; }
+  .wrap { width: 87%; }
+}
+
+@media (max-width: 820px) {
+  .wrap { width: 89%; }
+}
+
+@media (max-width: 710px) {
+  :root { --head: 70px; }
+  .wrap { width: min(88%, 520px); }
+  .block { padding: 39px 0 49px; }
+  h2 { font-size: 2rem; gap: 13px; margin-bottom: 28px; }
+  .date, .tech, .venue, .where { font-size: .875rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

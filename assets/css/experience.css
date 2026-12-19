@@ -1,0 +1,81 @@
+/*
+  Experience (#experience): expandable <details> rows, one per role.
+*/
+details + details { border-top: 1px solid var(--rule); }
+
+summary {
+  display: grid;
+  grid-template-columns: 29% 1fr auto 20px; /* org | role | date | + */
+  gap: 32px;
+  align-items: center;
+  padding: 27px 0;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+details:first-child summary { padding-top: 6px; }
+details:last-child:not([open]) summary { padding-bottom: 2px; }
+
+.org {
+  font-size: 1.55rem;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+  transition: color .2s;
+}
+summary:hover .org { color: var(--purple); }
+
+/* The + icon turns into × when open */
+.toggle {
+  width: 20px;
+  height: 20px;
+  color: var(--purple);
+  transition: transform .2s;
+}
+details[open] .toggle { transform: rotate(45deg); }
+
+.role,
+.detail p { font-size: 1.11rem; }
+.role { color: #dad7e4; }
+
+.detail {
+  padding-bottom: 30px;
+  display: grid;
+  grid-template-columns: 29% 1fr;
+  gap: 32px;
+  margin-top: -10px;
+}
+details:last-child .detail { padding-bottom: 0; }
+
+.detail p {
+  max-width: 620px;
+  font-size: 1.045rem;
+  line-height: 1.72;
+}
+
+.where { padding-top: 2px; }
+
+.detail a {
+  color: var(--purple);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #8060ad;
+  text-underline-offset: 5px;
+}
+.detail a:hover {
+  color: #eee0ff;
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 820px) {
+  summary, .detail { gap: 20px; }
+}
+
+@media (max-width: 710px) {
+  summary { grid-template-columns: 1fr 24px; row-gap: 4px; padding: 23px 0; }
+  .org { font-size: 1.4rem; }
+  .toggle { grid-column: 2; grid-row: 1; }
+  .date, .role { grid-column: 1 / -1; }
+  .detail { display: block; padding-bottom: 24px; }
+  .where { display: block; margin-bottom: 12px; }
+  .detail p, .role { font-size: 1rem; }
+}
